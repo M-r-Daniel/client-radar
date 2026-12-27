@@ -3,7 +3,7 @@ const get = id => document.getElementById(id);
 const post = async (path, data) => {
   const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
   const value = await response.json();
-  if (!response.ok) throw Error(value.error ?? window.CRLang.t('تعذّر الفحص',"Review failed"));
+  if (!response.ok) throw Error(window.CRLang.ownedMessage('error',value.error) ?? window.CRLang.t('تعذّر الفحص',"Review failed"));
   return value;
 };
 let planOptions = null;

@@ -53,7 +53,7 @@ async function request(path,data) {
   catch (_) {throw new Error(window.CRLang.t('تعذر الاتصال بالخادم المحلي. تحقق من تشغيل ClientRadar.',"Could not reach the local server. Check whether ClientRadar is running."));}
   let body;
   try {body=await response.json();} catch (_) {throw new Error(window.CRLang.t('رد غير متوقع من الخادم (',"Unexpected server response (")+response.status+').');}
-  if (!response.ok || body.error) throw new Error(text(body.error || (window.CRLang.t('خطأ ',"Error ")+response.status)));
+  if (!response.ok || body.error) throw new Error(text(window.CRLang.ownedMessage('error',body.error) || (window.CRLang.t('خطأ ',"Error ")+response.status)));
   return obj(body);
 }
 function setBusy(v) {
@@ -238,7 +238,7 @@ function socialPanel(card){
  const panel=el('details',null,'social-panel');panel.append(el('summary',window.CRLang.t('ملاحظات الحساب الاجتماعي',"Social account observations")),el('p',window.CRLang.t('سجّل فقط ما أمكن رؤيته على هذا الحساب. عدم ظهور المنشورات أو الشعار بحساب خاص لا يعني عدم وجودها.',"Record only what was visible on this account. Hidden posts or logos on a private account do not prove absence."),'muted'));
  for(const s of rows(card.social)){const box=el('article',null,'social-note');box.append(safeLink(s.profile_url,window.CRLang.t('فتح الحساب',"Open account")),el('small',[s.observed_at,s.source&&socialNames[s.source]].filter(Boolean).join(' · ')));
  for(const [k,v] of [[window.CRLang.t('المنشورات',"Posts"),s.posts_state],[window.CRLang.t('الصورة والشعار',"Image and logo"),s.logo_state],[window.CRLang.t('النشاط',"Activity"),s.activity_state]])if(v)box.append(el('p',k+': '+(socialStates[v]||socialNames[v]||v)));
- if(s.fresh===false)box.append(el('p',window.CRLang.t('ملاحظة تاريخية منتهية؛ يلزم تحقق حديث.',"Expired historical observation; fresh verification required."),'badge warn'));if(s.confidence)box.append(el('small',window.CRLang.t('قوة الدليل: ',"Evidence strength: ")+(socialStates[s.confidence]||window.CRLang.t('غير محسومة',"Undetermined"))));if(s.evidence)box.append(el('p',s.evidence));for(const msg of [s.reasons_ar,s.followup_ar].flat())if(typeof msg==='string'&&msg)box.append(el('small',msg));panel.append(box);}
+ if(s.fresh===false)box.append(el('p',window.CRLang.t('ملاحظة تاريخية منتهية؛ يلزم تحقق حديث.',"Expired historical observation; fresh verification required."),'badge warn'));if(s.confidence)box.append(el('small',window.CRLang.t('قوة الدليل: ',"Evidence strength: ")+(socialStates[s.confidence]||window.CRLang.t('غير محسومة',"Undetermined"))));if(s.evidence)box.append(el('p',s.evidence));for(const msg of [s.reasons_ar,s.followup_ar].flat())if(typeof msg==='string'&&msg)box.append(el('small',window.CRLang.ownedMessage('social',msg)));panel.append(box);}
  const f=el('form',null,'review-form social-form');
  field(f,window.CRLang.t('الرابط العام للحساب',"Public account URL"),'profile_url','',{type:'url',wide:true,required:true});
  field(f,window.CRLang.t('رابط دليل ملكية الحساب (صفحة الجهة التي تربطه بها)',"Account ownership evidence URL (business page linking to the account)"),'owner_source_url',obj(card.record).website_url||obj(card.record).url||'',{type:'url',wide:true});

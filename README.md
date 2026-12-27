@@ -64,7 +64,7 @@ The core local commands can be used without an AI API or paid search key.
 python -m clientradar.server3 --port 8770 --data-dir ./local-data --no-browser
 ```
 
-Open `http://127.0.0.1:8770/` on your machine. Use the Arabic / English language switch in the sidebar. Arabic uses right-to-left layout; English uses left-to-right layout. Some server-generated messages may still appear in Arabic. Keep the data directory private and separate from the source tree and any production or older database.
+Open `http://127.0.0.1:8770/` on your machine. Use the Arabic / English language switch in the sidebar. Arabic uses right-to-left layout; English uses left-to-right layout. First-visit language follows the browser (Arabic for Arabic locales, English otherwise); explicit preferences are saved. Application-owned verification guidance is bilingual, while original evidence, user notes and unknown provider responses remain in their source language. Keep the data directory private and separate from the source tree and any production or older database.
 
 ### Use the local verifier
 
@@ -146,6 +146,7 @@ Run tests in an isolated worktree using synthetic fixtures and temporary databas
 
 ```sh
 TZ=UTC python -m unittest discover -s tests -p 'test_*.py'
+node tests/test_i18n_owned.js
 ```
 
 On Windows PowerShell, use `$env:TZ = 'UTC'` where supported. Historical upgrade tests require older release trees that are intentionally not included; they skip when these trees are absent. Investigate other failures instead of suppressing them. The suite is evidence about code behavior, not a measurement of real-world customer qualification accuracy.

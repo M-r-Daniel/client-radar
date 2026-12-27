@@ -17,7 +17,7 @@
     if(data!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(data);}
     const r=await fetch('/api/v3/local-verifier/'+path,o);
     const j=await r.json();
-    if(!r.ok||j.error)throw new Error(j.error||window.CRLang.t('تعذر تنفيذ العملية المحلية',"Could not complete local operation"));
+    if(!r.ok||j.error)throw new Error(window.CRLang.ownedMessage('error',j.error)||window.CRLang.t('تعذر تنفيذ العملية المحلية',"Could not complete local operation"));
     return j;
   }
   function show(v) {out.replaceChildren(row('pre',JSON.stringify(v,null,2),'muted'));}

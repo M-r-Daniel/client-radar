@@ -4,13 +4,13 @@ window.renderAgency33=function(card,api){
  const {el,field,check,act,historyPanel,safeLink}=api, a=card.agency, rec=card.record;
  const captions={qualified:window.CRLang.t('مطابقة ضمن المصادر المفحوصة',"Matches in reviewed sources"),pending:window.CRLang.t('بانتظار أدلة',"Awaiting evidence"),excluded:window.CRLang.t('مستبعدة',"Excluded")};
  const d=el('div',null,'agency-detail');
- d.append(el('h4',captions[a.status]||captions.pending),el('p',a.summary||window.CRLang.t('لا نستنتج غياب الموقع من خانة فارغة.',"Do not infer website absence from an empty field."),'review-result'));
+ d.append(el('h4',captions[a.status]||captions.pending),el('p',window.CRLang.ownedMessage('agency',a.summary)||window.CRLang.t('لا نستنتج غياب الموقع من خانة فارغة.',"Do not infer website absence from an empty field."),'review-result'));
  const titles={identity:window.CRLang.t('هوية الوكالة والسوق',"Agency identity and market"),profile:window.CRLang.t('الحساب الرسمي',"Official profile"),links:window.CRLang.t('روابط الحساب وصفحة الروابط',"Profile and link-page URLs"),search:window.CRLang.t('بحث مستقل عن موقع مملوك',"Independent search for owned website"),services:window.CRLang.t('الخدمات التي تعلنها الوكالة',"Services advertised by the agency"),standalone:window.CRLang.t('دليل موقع مستقل',"Independent website evidence")};
  const ul=el('ul',null,'reasons');for(const [k,v] of Object.entries(a.checks||{})){ul.append(el('li',(v===true?'✓ ':'○ ')+(titles[k]||k)));}d.append(ul);
- for(const reason of (a.reasons||[])){if(reason!==a.summary)d.append(el('p',reason,'source'));}
+ for(const reason of (a.reasons||[])){if(reason!==a.summary)d.append(el('p',window.CRLang.ownedMessage('agency',reason),'source'));}
  for(const fact of (a.source_facts||[])){const p=el('p',(fact.signal==='owned_site'?window.CRLang.t('موقع موثق',"Verified website"):window.CRLang.t('عرض تطوير مواقع أو برمجيات موثق',"Verified website or software development offer"))+' · '+(fact.day||window.CRLang.t('تاريخ غير معروف',"Unknown date"))+' · ','source');p.append(safeLink(fact.value,window.CRLang.t('المصدر ↗',"Source ↗")));d.append(p);}
  const plan=el('details');plan.append(el('summary',window.CRLang.t('خطة التحقق: ماذا أفتح وما الذي أوثقه؟',"Verification plan: what to open and document?")));
- for(const t of (a.verification_plan?.tasks||[]))plan.append(el('p',[t.label_ar,t.instruction_ar].filter(Boolean).join(': ')));
+ for(const t of (a.verification_plan?.tasks||[]))plan.append(el('p',[t.label_ar,t.instruction_ar].filter(Boolean).map(v=>window.CRLang.ownedMessage('plan',v)).join(': ')));
  for(const q of (a.verification_plan?.queries||[]))if(q.query)plan.append(el('p',q.query,'excerpt'));
  d.append(plan);
  if(a.observations?.length){const old=el('details');old.append(el('summary',window.CRLang.t('الأدلة المحفوظة (',"Saved evidence (")+a.observations.length+')'));for(const o of a.observations){const p=el('p',(titles[o.kind]||o.kind)+' · '+o.checked_at+' · ');p.append(safeLink(o.source_url,window.CRLang.t('المصدر ↗',"Source ↗")));p.append(el('span',[o.text,o.note].filter(Boolean).join(' · '),'excerpt'));old.append(p);}d.append(old);}
