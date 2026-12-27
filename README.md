@@ -99,7 +99,7 @@ Run it only with an isolated owner-controlled data directory and a token file co
 
 ## Optional interoperability
 
-- [Obscura](OBSCURA.md): import a bounded, explicitly authorized HTML/text snapshot for offline structural review. No renderer installation or live browser execution is enabled; a failed or blocked capture stays unknown.
+- [Obscura](OBSCURA.md): import a bounded, explicitly authorized HTML/text snapshot for offline structural review. An [experimental Linux static renderer](OBSCURA-LINUX.md) runs a separately installed and pinned non-stealth Obscura binary without network access. Live website navigation remains disabled; a failed or blocked capture stays unknown.
 - [Future AGI](FUTURE-AGI-INTEGRATION.md) ([العربية](FUTURE-AGI-INTEGRATION.ar.md)): export aggregate-only evaluation metrics in JSONL for optional human-reviewed manual import. No telemetry, external API calls, traces or case-level customer data.
 
 Both helpers run with the Python standard library; the upstream projects are neither vendored nor required. See [third-party notices](THIRD-PARTY-NOTICES.md).

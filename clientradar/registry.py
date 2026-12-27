@@ -36,7 +36,7 @@ _CONNECTORS = (
  ('scrapegraphai', 'reference_only', 'Optional local model and authorized sanitized evidence only; hosted API off.', 'https://github.com/ScrapeGraphAI/Scrapegraph-ai', ''),
  ('ollama', 'existing_agencyradar', 'Existing local summarizer can be reused after integration; never a qualification decision.', 'https://github.com/ollama/ollama', ''),
  ('opencli', 'off_browser_automation', 'No logged-in bridge/session or credential access in this portable package.', 'https://github.com/jackwener/OpenCLI', ''),
- ('obscura', 'implemented_offline_import', 'Optional operator-attested HTML/text snapshot review. Live browser execution is disabled.', 'https://github.com/h4ckf0r0day/obscura', 'https://github.com/h4ckf0r0day/obscura/blob/main/LICENSE'),
+ ('obscura', 'implemented_offline_import', 'Optional authorized HTML/text snapshot review and isolated Linux static renderer. Live website navigation is disabled.', 'https://github.com/h4ckf0r0day/obscura', 'https://github.com/h4ckf0r0day/obscura/blob/main/LICENSE'),
  ('future_agi', 'implemented_offline_aggregate', 'Optional local aggregate evaluation JSONL export. No telemetry or automatic transmission.', 'https://github.com/future-agi/future-agi', 'https://github.com/future-agi/future-agi/blob/main/LICENSE'),
 )
 
