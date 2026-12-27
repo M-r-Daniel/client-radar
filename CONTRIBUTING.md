@@ -4,6 +4,8 @@ ClientRadar is actively being developed and welcomes focused, reproducible impro
 
 ## How to contribute
 
+Start with the [contributor roadmap](CONTRIBUTOR-ROADMAP.md) for small, actionable improvements.
+
 1. Open an issue with a problem statement, expected behavior, and a small synthetic example.
 2. Fork the repository, create a topic branch, and work on one change at a time.
 3. Write or update tests, keeping changes small and reviewable.

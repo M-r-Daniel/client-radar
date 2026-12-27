@@ -30,6 +30,18 @@ Finding the right business opportunity is more than collecting names. It require
 
 There are no bundled customer databases, API credentials, or scraped platform datasets. A missing website field, failed request, inaccessible profile, or undated directory record does **not** prove that a business has no website. Accuracy and coverage depend on the evidence; no minimum accuracy guarantee is made.
 
+### Try the offline verifier with synthetic data
+
+This short demo uses two invented agency records. Import, search and review run locally; an archived exclusion stays excluded. No AI key, login, network access or customer data is required.
+
+```sh
+python -m examples.synthetic_demo
+```
+
+![Actual local verifier output using purely synthetic data](assets/demo-output.svg)
+
+*CLI transcript rendered from an executed synthetic demonstration; not a browser screenshot or a performance benchmark.*
+
 ## Quick start
 
 Use Python 3.12. From the repository root:
@@ -126,7 +138,7 @@ Potential community roadmap:
 - expand the optional offline Obscura and Future AGI interfaces only after live renderer sandbox, authorization and telemetry boundaries are independently validated;
 - improve documentation, accessibility, internationalization, and review workflows.
 
-Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue describing a concrete use case, or send a focused pull request. For security concerns, see [SECURITY.md](SECURITY.md).
+Want to help? Explore our [beginner-friendly contributor roadmap](CONTRIBUTOR-ROADMAP.md), read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue describing a concrete use case, or send a focused pull request. For security concerns, see [SECURITY.md](SECURITY.md).
 
 ## Testing
 
