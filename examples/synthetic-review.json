@@ -1,0 +1,15 @@
+{
+  "mode":"buyer_project",
+  "source":"reddit",
+  "url":"https://reddit.com/r/synthetic_fixture/comments/abc123/fictional_not_a_real_post/",
+  "evidence":"manual_public_native",
+  "verified_role":"buyer",
+  "excerpt":"Fictional example: Looking for a freelancer to build a website. Fixed-price project.",
+  "published_date":"2026-12-22",
+  "checked_date":"2026-12-22",
+  "target_country":"IQ",
+  "verified_country":"IQ",
+  "applicant_country":"IQ",
+  "eligible_countries":["IQ"],
+  "availability":"open"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "clientradar.static-sidecar-blueprint/v1",
+  "name": "ClientRadar Activepieces manual workbench",
+  "upstream": {
+    "project": "Activepieces",
+    "release": "0.95.0",
+    "repository": "https://github.com/activepieces/activepieces/releases/tag/0.95.0"
+  },
+  "status": "disabled_by_default",
+  "enabled": false,
+  "native_activepieces_import": false,
+  "purpose": "Reference contract only; no running connector, workflow installation, credentials, or live deployment.",
+  "trigger": {
+    "type": "manual_owner_reviewed",
+    "scheduled": false,
+    "webhook": false,
+    "mcp_exposed": false
+  },
+  "transport": {
+    "type": "fixed_clientradar_rest",
+    "origin": null,
+    "origin_binding": "operator_configured_exact_origin_after_auth_and_egress_review",
+    "follow_redirects": false,
+    "arbitrary_network": false,
+    "auth": "required_before_non_loopback_exposure",
+    "content_type": "application/json",
+    "automatic_retry": false
+  },
+  "operations": [
+    {
+      "id": "catalog",
+      "method": "GET",
+      "path": "/api/workbench",
+      "body": null,
+      "purpose": "List local connector capabilities; external capabilities remain disabled."
+    },
+    {
+      "id": "site_fit",
+      "method": "POST",
+      "path": "/api/workbench",
+      "body": {
+        "action": "site_fit",
+        "inputs": {
+          "lead": {},
+          "snapshot": {}
+        }
+      },
+      "required_input_fields": [
+        "lead",
+        "snapshot"
+      ],
+      "purpose": "Analyze a previously reviewed public HTML snapshot; never fetch a URL."
+    },
+    {
+      "id": "buyer_fit",
+      "method": "POST",
+      "path": "/api/workbench",
+      "body": {
+        "action": "buyer_fit",
+        "inputs": {
+          "record": {},
+          "service": null
+        }
+      },
+      "required_input_fields": [
+        "record",
+        "service"
+      ],
+      "purpose": "Score suitability from supplied, reviewed public evidence; not qualification."
+    },
+    {
+      "id": "local_draft",
+      "method": "POST",
+      "path": "/api/workbench",
+      "body": {
+        "action": "local_draft",
+        "inputs": {
+          "record": {},
+          "service": null,
+          "confirmed": false
+        }
+      },
+      "required_input_fields": [
+        "record",
+        "service",
+        "confirmed"
+      ],
+      "purpose": "Return a draft or hold; never deliver a message. Explicit human confirmation and suppression checks required."
+    },
+    {
+      "id": "crm_preview",
+      "method": "POST",
+      "path": "/api/workbench",
+      "body": {
+        "action": "crm_preview",
+        "inputs": {
+          "records": []
+        }
+      },
+      "required_input_fields": [
+        "records"
+      ],
+      "purpose": "Return a local projection only, not a CRM mutation."
+    }
+  ],
+  "prohibited": [
+    "automatic_send",
+    "automatic_schedule",
+    "payment_or_paid_provider",
+    "arbitrary_url_method_header",
+    "credential_access",
+    "crm_mutation",
+    "workflow_publish",
+    "externally_fetched_data"
+  ],
+  "input_policy": {
+    "operation_mapping": "Select one predefined action; map only named fields; no arbitrary dynamic endpoint or header",
+    "confirmation": "Human-reviewed facts and explicit confirmation; never synthesize approval from model output",
+    "data": "Only necessary verified public business or buyer-project evidence; no credentials, private personal data, or raw private communications",
+    "blank_templates_are_not_live_examples": true
+  },
+  "activation_gates": [
+    "owner approves activation and exact target",
+    "scoped authenticated ClientRadar gateway",
+    "deny-by-default network egress and no redirects",
+    "server-side validation and resource limits",
+    "manual human confirmation for drafts",
+    "test with synthetic data first",
+    "no automatic sending or scheduling even after activation"
+  ]
+}

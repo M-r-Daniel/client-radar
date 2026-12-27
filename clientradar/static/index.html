@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClientRadar · محرك بحث محلي</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/i18n.js"></script>
+<script defer src="/app.js"></script>
+<main>
+  <header><div class="language-switch" data-language-switch role="group" aria-label="Interface language / لغة الواجهة"><button type="button" data-ui-lang="ar" aria-pressed="true" lang="ar">العربية</button><button type="button" data-ui-lang="en" aria-pressed="false" lang="en">English</button></div><p class="language-note" data-ui-language-note></p><p class="brand">CLIENTRADAR / V2.3 PORTABLE</p><h1>رادار العملاء والفرص</h1>
+  <p>معاينة محلية مستقلة. لا تبحث من الإنترنت، لا تراسل، ولا تعدّل قاعدة ClientRadar.</p></header>
+  <section><h2>خطة بحث</h2><form id="planning">
+    <label>المسار <select name="mode"><option value="business">أنشطة تجارية</option>
+      <option value="buyer_project">مشاريع طلبها مشتري</option><option value="employment">وظائف</option>
+      <option value="tender">مناقصات</option></select></label>
+    <label>السوق <select name="country"><option value="IQ">العراق</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="QA">قطر</option><option value="KW">الكويت</option><option value="BH">البحرين</option><option value="OM">عُمان</option></select></label>
+    <label>المدينة <input name="city" placeholder="أربيل" maxlength="65"></label>
+    <label>القطاع (للأنشطة) <input name="sector" placeholder="مطعم" maxlength="65"></label>
+    <label>الخدمة (للفرص) <input name="service" value="website" maxlength="65"></label>
+    <button>حضّر عبارات البحث</button>
+  </form><p class="note">العبارات بالعربي والسوراني والإنجليزي. نتائج البحث العامة ليست دليل تحقق.</p><ol id="plan-output" aria-live="polite"></ol><p id="coverage" aria-live="polite"></p><button type="button" id="more-plans" hidden>صفحة البحث التالية</button></section>
+  <section><h2>فحص دليل منشور</h2><p>ألصق بيانات المراجعة المنظمة وفق مثال الدليل، بدون أي معلومات خاصة.</p>
+  <form id="review"><label for="evidence">دليل بصيغة JSON</label>
+  <textarea id="evidence" rows="5" dir="ltr" spellcheck="false" placeholder='{"mode":"buyer_project","source":"reddit"}' required></textarea>
+  <button>افحص الدليل محلياً</button></form><pre id="review-output" aria-live="polite"></pre></section>
+
+  <section><h2>ورشة تقييم الفرص</h2><p>فحص دليل موقع محفوظ، تقدير ملاءمة طلب مشتري، مسودة محلية أو معاينة CRM بدون إرسال أو مزامنة.</p>
+  <form id="workbench">
+    <label>الأداة <select id="workbench-action"><option value="catalog">عرض الأدوات الخمس</option><option value="site_fit">تدقيق الموقع وخطوات التحقق</option><option value="buyer_fit">تقييم طلب المشتري</option></select></label>
+    <label for="workbench-input">دليل عام مراجع بصيغة JSON</label><textarea id="workbench-input" rows="5" dir="ltr" spellcheck="false">{}</textarea>
+    <button>نفّذ محلياً</button>
+  </form><pre id="workbench-output" aria-live="polite"></pre></section>
+  <section><h2>المصادر والأدوات</h2><p>بيانات الأماكن تستورد محلياً بالأمر import-poi. كل سجل يظل للمراجعة.</p>
+  <details><summary>عرض حالة الموصلات</summary><ul id="sources"></ul></details></section>
+</main>
+</html>

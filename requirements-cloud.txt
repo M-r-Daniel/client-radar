@@ -1,0 +1,4 @@
+# Tested local candidate dependencies; use a locked/audited production environment before deploying.
+mcp==1.29.0
+uvicorn==0.52.1
+starlette==1.6.0

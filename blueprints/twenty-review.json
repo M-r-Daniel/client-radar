@@ -1,0 +1,81 @@
+{
+  "id": "twenty_crm",
+  "version": 1,
+  "status": "disabled_sidecar_contract",
+  "external_enabled": false,
+  "method": "POST",
+  "path": "/api/workbench",
+  "action": "crm_preview",
+  "input_contract": {
+    "records": "Explicitly selected, bounded list (max 100) of business-mode review records containing only public business information; no private CRM records or user data.",
+    "require": [
+      "stable provider/source_id",
+      "human_reviewed=true",
+      "public_business_verified=true",
+      "suppression_verified_clear=true",
+      "identity_conflict is not true",
+      "verified_country in configured markets",
+      "checked_date not in future and within 14 days",
+      "valid public evidence URL",
+      "public business name",
+      "suppression_status, when explicitly supplied, must normalize to clear",
+      "different stable identities sharing a verified domain anywhere in the submission (even held rows) are withheld"
+    ],
+    "optional": [
+      "website_url with website_ownership_verified=true; no unverified domain"
+    ]
+  },
+  "output_contract": {
+    "status": "local_crm_projection_only",
+    "companies": [
+      "index",
+      "external_review_id",
+      "company.name",
+      "company.domainName (optional)",
+      "observed_domain",
+      "source_url",
+      "checked_date"
+    ],
+    "skipped": [
+      "index",
+      "reason"
+    ],
+    "sent": false,
+    "mutated": false
+  },
+  "synthetic_request": {
+    "action": "crm_preview",
+    "inputs": {
+      "records": [
+        {
+          "mode": "business",
+          "provider": "reviewed_manual",
+          "source_id": "synthetic-company-001",
+          "name": "Synthetic Example Business",
+          "source_url": "https://example.com/business/001",
+          "verified_country": "IQ",
+          "human_reviewed": true,
+          "public_business_verified": true,
+          "suppression_verified_clear": true,
+          "identity_conflict": false,
+          "checked_date": "2026-12-22"
+        }
+      ]
+    }
+  },
+  "fixture_note": "Fictional business, no real research or outreach. Use a controlled test clock on 2026-12-22 or refresh the fixture date relative to the test clock. Approval/verification booleans are human review assertions, not independent verification by this endpoint.",
+  "expected_tests": [
+    "One eligible record produces one company projection and sent=false, mutated=false.",
+    "Same source identity and same fields deduplicate; conflicting identities or different stable identities sharing one verified domain are held for review, not merged.",
+    "Stale or future dates, missing provenance, unverified country, unreviewed, suppressed or identity-conflict records are skipped.",
+    "Buyer, job and tender records are not accepted by the company projection.",
+    "No arbitrary HTTP, Twenty credentials, contact details, notes or drafts are returned; no remote calls, writes, sending, scheduling or payments."
+  ],
+  "future_adapter": {
+    "enabled": false,
+    "transport": "Separate approved HTTPS REST GET-only client; exact workspace origin allowlist; no generic URL execution or broad MCP access.",
+    "authentication": "Owner-approved expiring least-privilege API key or supported OAuth role, scoped to required read-only workspace objects. No credentials in this blueprint, logs, prompts or fixtures.",
+    "stable_id": "Proposed custom clientRadarId must be verified against actual workspace schema first. No metadata mutation; dedupe and suppression stay local, no automatic merge by domain.",
+    "remote_export": false
+  }
+}

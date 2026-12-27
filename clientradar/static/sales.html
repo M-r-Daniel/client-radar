@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClientRadar | مركز الفرص</title>
+<link rel="stylesheet" href="/sales.css">
+<script defer src="/i18n.js"></script>
+<script defer src="/agency33.js"></script>
+<script defer src="/sales.js"></script>
+<script defer src="/verifier34.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="shell">
+<aside class="rail">
+<a class="brand" href="/" aria-label="ClientRadar الصفحة الرئيسية"><span class="mark">CR</span><span><strong>ClientRadar</strong><small>مركز الفرص · 3.4</small></span></a>
+<nav aria-label="التنقل">
+<a class="active" href="#overview">نظرة عامة</a><a href="#campaigns">حملات البحث</a><a href="#local-verifier">الفهرسة بدون AI</a><a href="#opportunities">لوحة الفرص</a><a href="#source-list">المصادر</a><a href="/preview">أدوات التحليل السابقة ↗</a>
+</nav>
+<div class="language-switch" data-language-switch role="group" aria-label="Interface language / لغة الواجهة"><button type="button" data-ui-lang="ar" aria-pressed="true" lang="ar">العربية</button><button type="button" data-ui-lang="en" aria-pressed="false" lang="en">English</button></div><p class="language-note" data-ui-language-note></p>
+<div class="rail-note"><span class="dot"></span> محلي وخاص<br><small>لا إرسال تلقائي. المسودات للمراجعة فقط.</small></div>
+</aside>
+<main id="main">
+<header id="overview" class="page-head"><div><span class="eyebrow">مساحة العمل / 3.4</span><h1>اكتشف فرصتك التالية.</h1><p>من البحث إلى قرار واضح، مع أدلة ودرجات ثقة منفصلة عن الأولوية.</p></div><button id="refresh" type="button" class="secondary">تحديث البيانات</button></header>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="stats" aria-label="إحصاءات مساحة العمل">
+<div><span>الحملات</span><strong id="stat-campaigns">—</strong><small>محفوظة محلياً</small></div>
+<div><span>فرص مكتشفة</span><strong id="stat-cards">—</strong><small>نتائج فريدة</small></div>
+<div><span>قيد المراجعة</span><strong id="stat-review">—</strong><small>تحتاج قراراً أو دليلاً</small></div>
+<div><span>معتمدة</span><strong id="stat-approved">—</strong><small>مراجعة محلية مكتملة</small></div>
+</section>
+<section id="campaigns" class="panel">
+<header class="section-head"><div><span class="eyebrow">01 / البحث</span><h2>حملة جديدة</h2></div><p>حدّد نوع الفرصة والقطاع والمصدر.</p></header>
+<form id="campaign-form" class="form grid">
+<label class="wide">ماذا تبحث عنه؟<input name="query" required maxlength="120" placeholder="مثلاً: مطاعم أربيل تحتاج منيو رقمي"></label>
+<label>نوع الفرصة<select name="kind"><option value="business">أعمال وشركات</option><option value="agency_fit">وكالات تسويق: بلا موقع مستقل ولا خدمة تطوير برمجيات ضمن المصادر المفحوصة</option><option value="project">مشاريع مطلوبة</option><option value="job">وظائف</option><option value="tender">مناقصات</option></select></label>
+<label>البلد<select name="country"><option value="IQ">العراق</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="KW">الكويت</option><option value="QA">قطر</option><option value="BH">البحرين</option><option value="OM">عُمان</option></select></label>
+<label>المدينة<input name="city" maxlength="65" placeholder="أربيل"></label>
+<label>القطاع<input name="sector" maxlength="65" placeholder="مطاعم، تجارة، صحة …"></label>
+<label>الخدمة<input name="service" maxlength="65" value="website" required></label>
+<label>لغة البحث<select name="language"><option value="ar">العربية</option><option value="ku">کوردی (سۆرانی)</option><option value="en">English</option></select></label>
+<label class="wide">المصدر<select name="provider" id="provider-select"><option value="web">بحث الويب العام</option><option value="jobs">وظائف منشورة</option><option value="places">ملف أماكن محلي</option><option value="overture_live">أماكن Overture · مركز مدينة مدعومة</option><option value="worldbank_procurement">مناقصات البنك الدولي</option><option value="manual">إدخال دليل عام</option></select></label>
+<label id="profile-mode-label" class="wide" hidden>اكتشاف وكالات التسويق<select name="discovery_mode"><option value="profile_first">ملفات الشركات وصفحات روابطها أولاً</option><option value="general">بحث ويب عام للمقارنة</option></select></label><div class="form-foot wide"><small>إنشاء الحملة لا يرسل رسائل؛ تشغيل البحث خطوة مستقلة.</small><button type="submit">إنشاء حملة</button></div>
+</form>
+<h3>حملاتي</h3><div id="campaign-list" class="list"><p class="empty">جارٍ تحميل الحملات…</p></div>
+</section>
+<section class="panel">
+<header class="section-head"><div><span class="eyebrow">02 / الإدخال</span><h2>إضافة دليل أو ملف أماكن</h2></div><p>أضف معلومات عامة لحملة موجودة؛ لا تُعدّ مدخلاتك موثقة تلقائياً.</p></header>
+<details><summary>إضافة سجل واحد من منشور أو موقع عام</summary>
+<form id="manual-form" class="form grid">
+<label class="wide">الحملة<select name="id" class="campaign-select" required></select></label>
+<label>المصدر<input name="source" maxlength="80" placeholder="المصدر العام" required></label>
+<label>معرف المصدر الأصلي<input name="source_id" maxlength="120" required></label>
+<label class="wide">العنوان<input name="title" maxlength="240" required></label>
+<label class="wide">رابط الدليل الأصلي<input name="url" type="url" maxlength="1000" dir="ltr" required></label>
+<label>البلد (كما في الدليل)<select name="country"><option value="">غير محسوم</option><option value="IQ">العراق</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="KW">الكويت</option><option value="QA">قطر</option><option value="BH">البحرين</option><option value="OM">عُمان</option></select></label>
+<label>المدينة (كما في الدليل)<input name="city" maxlength="65"></label>
+<label>تاريخ النشر<input name="published_at" type="date"></label>
+<label>نمط العمل (للوظائف)<select name="work_arrangement"><option value="">غير معروف</option><option value="onsite">حضوري</option><option value="hybrid">هجين</option><option value="remote">عن بعد</option></select></label>
+<label>نطاق العمل عن بعد<select name="remote_scope"><option value="">غير معروف / لا ينطبق</option><option value="worldwide">عالمي</option><option value="countries">دول محددة</option></select></label>
+<label>رموز دول العمل، بفواصل<input name="work_countries" dir="ltr" maxlength="72" placeholder="IQ, AE"></label>
+<label class="wide">مقتطف من الدليل<textarea name="excerpt" rows="4" maxlength="1600" required></textarea></label>
+<div class="wide form-foot"><small>سيُسجّل الدليل كغير محقق حتى تراجعه.</small><button>إضافة للمراجعة</button></div>
+</form></details>
+<details><summary>استيراد ملف أماكن من مجلد imports المحلي</summary>
+<form id="places-form" class="form grid">
+<label class="wide">الحملة<select name="id" class="campaign-select places-select" required></select></label>
+<label class="wide">اسم الملف فقط<input name="filename" maxlength="180" placeholder="places.csv" dir="ltr" required></label>
+<label>مزود البيانات<select name="provider"><option value="overture">Overture</option><option value="osm">OpenStreetMap</option></select></label>
+<label>إصدار البيانات<input name="release" maxlength="80" placeholder="2026-12-16.0" required></label>
+<label>تاريخ الاطلاع<input name="accessed_date" type="date" required></label>
+<label class="wide consent"><input name="licensed" type="checkbox" required> أؤكد أن هذا ملف تصدير عام ومرخّص، وأنني ألتزم بإسناد مصدره.</label><div class="wide form-foot"><small>يلزم وضع ملف التصدير بنفسك في imports. عدم وجود موقع في الملف ليس دليلاً على عدم امتلاكه.</small><button>استيراد الملف</button></div>
+</form></details>
+</section>
+<section class="panel" id="local-verifier">
+<header class="section-head"><div><span class="eyebrow">محرك محلي · بدون AI</span><h2>البحث والفهرسة والتحقق</h2></div><p>بيانات عامة محفوظة ومصادر خرائط مرخّصة. النتيجة مؤشر للمراجعة وليست تأهيلاً.</p></header>
+<p id="lv-status" class="muted" role="status" aria-live="polite">جارٍ قراءة حالة الفهرس…</p>
+<details><summary>بناء أو تحديث فهرس بيانات عامة</summary>
+<form id="lv-import" class="form grid">
+<label>نوع الملف<select name="dataset"><option value="archive">أرشيف بحث ClientRadar JSON</option><option value="osm">OpenStreetMap GeoJSON</option></select></label>
+<label>اسم الملف داخل imports<input name="filename" required maxlength="150" placeholder="filename.json"></label>
+<label>تاريخ إصدار OSM (إن استُخدم)<input name="release" type="date"></label>
+<label class="wide"><span><input name="authorized" type="checkbox" required> أؤكد أن الملف بيانات أعمال عامة مرخّصة ومسموح باستخدامها</span></label>
+<div class="form-foot wide"><button type="submit">فهرسة محلية</button></div></form></details>
+<form id="lv-search" class="form grid">
+<label>المصدر<select name="dataset"><option value="archive">أرشيف البحث</option><option value="osm">OpenStreetMap</option></select></label>
+<label>اسم الجهة أو المدينة أو رابط الحساب<input name="query" required maxlength="200" dir="auto" placeholder="شركة تسويق بغداد"></label>
+<div class="form-foot wide"><button type="submit">بحث بدون AI</button><button type="button" class="secondary" id="lv-reconcile">اقتراح التكرارات</button><button type="button" class="secondary" id="lv-batch">مراجعة بالأدلة المحفوظة</button></div></form>
+<p class="muted">نتائج OSM: اختر حملة عراقية من نوع وكالات التسويق، ثم أضف سجلاً واحداً للمراجعة اليدوية.</p>
+<label>الحملة<select id="lv-campaign"><option value="">اختر حملة عراقية</option></select></label>
+<div id="lv-results" class="list" aria-live="polite"></div>
+</section>
+
+<section id="opportunities" class="panel">
+<header class="section-head"><div><span class="eyebrow">03 / القرار</span><h2>لوحة الفرص</h2></div><p>افحص المصدر والسبب قبل الموافقة على أي مسودة.</p></header>
+<div class="filters"><label>مطابقة الوكالات<select id="agency-filter"><option value="">كل المسارات</option><option value="qualified">الوكالات المطابقة فقط</option><option value="pending">وكالات بانتظار أدلة</option><option value="excluded">وكالات مستبعدة</option></select></label><label>الحملة<select id="campaign-filter"><option value="">كل الحملات</option></select></label><label>الحالة<select id="stage-filter"><option value="">الكل</option><option value="new">جديد</option><option value="review">مراجعة</option><option value="approved">معتمد</option><option value="rejected">مرفوض</option><option value="blocked">محظور</option></select></label><label>التأهيل<select id="eligibility-filter"><option value="">الكل</option><option value="eligible">مؤهل</option><option value="review">غير محسوم</option><option value="excluded">مستبعد</option></select></label><label>الترتيب<select id="sort-filter"><option value="priority">الأولوية الأعلى</option><option value="confidence">الثقة الأعلى</option></select></label><label>تاريخ الجهة<select id="history-filter"><option value="">كل السجلات</option><option value="contact">تواصل سابق موثّق</option><option value="researched">بحث سابق موثّق</option><option value="possible">تطابق محتمل</option><option value="unknown">غير محسوم</option><option value="blocked">عدم التواصل</option></select></label><label>دليل الحساب الاجتماعي<select id="social-filter"><option value="">كل الحالات</option><option value="zero">صفر منشورات مرصودة</option><option value="no-logo">لا شعار ظاهر في صورة الحساب</option></select></label></div>
+<p id="filter-count" class="muted" aria-live="polite"></p><div id="opportunity-list" class="list"><p class="empty">لا توجد بيانات بعد.</p></div>
+</section>
+<section class="panel" id="queue32"><header class="section-head"><div><span class="eyebrow">تشغيل محلي محدود</span><h2>طابور البحث ونتائج المصادر</h2></div></header>
+<p class="muted">الطابور يبقى محفوظاً بعد الإغلاق، لكن ما يتصل بأي مصدر إلا لما تضغط تشغيل. يحترم مهلة كل مصدر، وتكدر تشغّل مصدراً آخر جاهزاً بدل تكرار نفس الطلب.</p>
+<div id="q32-buttons" class="actions"></div><div id="q32-jobs" class="list"></div><h3>نتيجة كل مصدر</h3><div id="q32-metrics" class="list"></div>
+<p class="muted">الرابط المؤقت مو عميل، وإعلان الوظيفة أو المناقصة مو طلب شراء. معدل الدقة ما نحسبه من بيانات بعد ما راجعها أحد.</p></section>
+<section class="panel" id="source-list"><header class="section-head"><div><span class="eyebrow">04 / التغطية</span><h2>المصادر وحالتها</h2></div></header><div id="providers" class="list"><p class="empty">جارٍ تحميل المصادر…</p></div><p class="muted">النتيجة المكتشفة ليست بالضرورة مؤهلة. لا يتم تجاوز قيود المنصات أو استخدام واجهات مدفوعة تلقائياً.</p></section>
+<section id="history-import" class="panel history-import">
+<header class="section-head"><div><span class="eyebrow">سجلّك المحلي</span><h2>استيراد تاريخ البحث والتواصل</h2></div></header>
+<p>ضع ملف CSV في مجلد imports المحلي. المعاينة لا تغيّر السجل، والحفظ يحتاج تأكيدك. الاسم المتشابه وحده لا يثبت تواصلاً.</p>
+<details><summary>صيغة الملف</summary><p>الأعمدة المطلوبة:</p><code dir="ltr">name,event_type,occurred_at,source,evidence</code><p>أضف رابط الحساب الموثق أو معرّف المصدر لتمييز الجهات المتشابهة. في حال إضافة profile_url يجب توثيق ملكية الحساب صراحةً بوضع profile_owner_verified=true. لا تضعها لحساب غير موثّق. استخدم التاريخ بصيغة YYYY-MM-DD.</p></details>
+<form id="history-import-form" class="form grid"><label class="wide">اسم ملف CSV محلي<input name="filename" dir="ltr" required maxlength="160" placeholder="history.csv"></label><button id="history-preview" type="submit">معاينة بدون حفظ</button></form><div id="history-preview-result" aria-live="polite"></div>
+</section>
+<footer>ClientRadar 3.3 · البيانات محلية · لا توجد وظيفة إرسال رسائل</footer>
+</main></div>
+</body></html>

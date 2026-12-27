@@ -1,0 +1,31 @@
+# Twenty CRM — disabled local projection contract
+
+**Current boundary:** Twenty is an optional future CRM sidecar, not a discovery source. ClientRadar remains the canonical review/evidence store. The independently authored local projection is a preview only. No real Twenty API, login, deployment, record transfer, write, scheduling, message sending, or paid service is included. V1 and its database are untouched.
+
+## Local workbench
+
+Use the fixed local endpoint `POST /api/workbench` with JSON `{"action":"crm_preview","inputs":{"records":[...]}}`. The synthetic fixture in [twenty-review.json](blueprints/twenty-review.json) illustrates the contract, not actual evidence. The caller selects records explicitly. The existing `crm_plan` projects at most 100 business-mode records with a supported provider/source identifier, valid public evidence URL, human-reviewed public business verification, known configured market, clear suppression review, no identity conflict and a check date within 14 days (not future). Flags are assertions from the trusted review process, not new verification by the preview; do not accept them from scraped pages or treat the projection as outreach consent.
+
+The projection returns the public business name and optional verified official domain, plus the stable namespaced reference, evidence URL and checked date. It rejects names containing personal-contact-like strings, holds collisions rather than merging unrelated branches, and skips non-business, suppressed, stale or unreviewed entries. Return status `local_crm_projection_only` with `sent:false` and `mutated:false`; omitted records report index and reason. Restrict inputs to selected public business facts. No personal phone/email, private notes, drafts, CRM credentials or confidential data. Never submit the output automatically to a third party.
+
+The stable ID uses provider and source ID, not company name or domain alone. A repeated identical identity produces one proposal; conflicting same-ID facts or a shared independently verified domain among distinct identities are held for operator review. Qualification, outreach permissions, source restrictions and suppression remain authoritative in ClientRadar. A future read-only service may compare against remote CRM records without importing remote private notes. No write capability is included.
+
+## Future explicit enablement — not implemented
+
+1. Confirm deployment ownership, exact HTTPS workspace origin and permitted user/record scope. Use a fixed origin and route allowlist, disable arbitrary redirects and arbitrary URLs. Prefer REST GET-only; a separate read-only role is required. Never expose the broad Twenty MCP toolset to the workbench; its tools inherit role permissions and may mutate records.
+2. A workspace-specific expiring API key (Bearer) or supported OAuth grant must be separately approved and restricted to required read permissions. API key availability/custom roles depend on edition/plan. Keep secrets out of manifests, prompts, fixtures, client JavaScript, URLs and logs; do not enable external access by default.
+3. Verify actual workspace REST/OpenAPI metadata with the owner: standard Companies, Opportunities and Notes exist but field names and custom objects may vary. Map only allowlisted fields; candidate stable custom field `clientRadarId` is proposed and not assumed present. The local preview keeps `external_review_id` separate. Do not create or alter remote schema. Future pagination must be bounded; request minimal fields, reject ambiguous or duplicate identity, and hold if records are stale or suppression status is unknown. A verified domain is supplementary, not a universal primary key.
+4. Future notes or opportunity stages can be proposed locally using public citations and approved text, with no message drafts, personal data or private notes automatically exported. No remote create/update/upsert/delete, no automatic sync or workflow hooks. An owner-approved future write design would need independent authorization, schema mapping, audit and enforcement boundaries.
+5. Twenty cloud or self-host is optional. Self-host prerequisites include pinned vetted release, server, worker, Postgres 16, Redis 8, durable volumes, TLS, backups and separately managed secrets. Verify license/plan costs before running it. No deployment or installation has occurred.
+
+## Licensing and official references
+
+- [Twenty source license](https://github.com/twentyhq/twenty/blob/main/LICENSE): predominantly AGPLv3; enterprise-marked modules have separate commercial terms and some official packages carry MIT markings. The Twenty Application Exception describes standalone applications using published REST/GraphQL/webhooks, app platform or official SDKs without incorporating or modifying Twenty source: the application can retain its own license under the exception. Modified Twenty itself remains subject to applicable AGPL obligations, including network source disclosure under Section 13 when applicable. Preserve licensing notices; no direct vendoring of Twenty source or enterprise modules in ClientRadar. Review actual chosen release and licenses before distribution.
+- [Official API documentation](https://docs.twenty.com/developers/extend/api): workspace-specific REST/GraphQL and metadata APIs, API-key roles/expiry and pagination.
+- [Official MCP documentation](https://github.com/twentyhq/twenty/blob/main/packages/twenty-docs/user-guide/ai/capabilities/mcp.mdx): remote Streamable HTTP, OAuth/API key and inherited role permissions. Not connected.
+- [Official data model](https://github.com/twentyhq/twenty/blob/main/packages/twenty-docs/getting-started/core-concepts/data-model.mdx): Companies, People, Opportunities, Notes and custom objects.
+- [Official Docker Compose definition](https://github.com/twentyhq/twenty/blob/main/packages/twenty-docker/docker-compose.yml): server, worker, Postgres, Redis and volumes.
+
+## Testing scope
+
+The fixture is fictional; use a controlled date of 2026-12-22 or date relative to the test clock. Test duplicate IDs, contradictions, domain collisions, unreviewed and suppressed records, stale dates, wrong modes, and minimal output. A local JSON parse or fixture test does not demonstrate remote connectivity, deployment, authentication or real data sync.
