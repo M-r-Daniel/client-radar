@@ -14,11 +14,15 @@ from .public_workbench3 import run_workbench
 
 def run(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'social-buyer-preview':
+        from .buyer_post_import import main
+        return main(argv[1:])
     if argv and argv[0] == 'cloud-service':
         from .cloud_service import main
         return main(argv[1:])
     p = argparse.ArgumentParser(description='ClientRadar portable discovery; no credentials or outbound actions.')
     sub = p.add_subparsers(dest='command', required=True)
+    sub.add_parser('social-buyer-preview', help='Offline operator-authorized LinkedIn/X post preview from stdin')
     sub.add_parser('cloud-service', help='Private shared MCP/REST staging and offline archive import/export')
     sites = sub.add_parser('plan', help='Generate public search queries (does not send them)')
     sites.add_argument('mode', choices=MODE_SOURCES)

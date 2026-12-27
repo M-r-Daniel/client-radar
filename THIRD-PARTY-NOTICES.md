@@ -20,3 +20,7 @@ Data: Overture dataset-specific terms and attribution https://docs.overturemaps.
 Optional interoperability targets (not bundled or installed):
 - Obscura: Apache-2.0, https://github.com/h4ckf0r0day/obscura/blob/main/LICENSE
 - Future AGI: Apache-2.0 core, https://github.com/future-agi/future-agi/blob/main/LICENSE ; separately licensed Enterprise code excluded, https://github.com/future-agi/future-agi/blob/main/LICENSE-EE .
+
+- Crawl4AI v0.9.7 (optional, disabled; not bundled or installed): Apache-2.0 with upstream attribution notice; see [THIRD-PARTY-CRAWL4AI-NOTICE.txt](THIRD-PARTY-CRAWL4AI-NOTICE.txt).
+
+- Linked-API/linkedin-skills (MIT) and stickerdaniel/linkedin-mcp-server (Apache-2.0): reviewed reference projects only. No code bundled, installed, or activated; source licenses do not authorize access to LinkedIn. https://github.com/Linked-API/linkedin-skills ; https://github.com/stickerdaniel/linkedin-mcp-server .

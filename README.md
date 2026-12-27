@@ -99,10 +99,14 @@ Run it only with an isolated owner-controlled data directory and a token file co
 
 ## Optional interoperability
 
+- [LinkedIn and X buyer-post review](LINKEDIN-X-BUYER-IMPORT.md) ([العربية](LINKEDIN-X-BUYER-IMPORT.ar.md)): native offline preview of individually authorized original project requests, with manual campaign import. No account login, live searching, automatic import or outreach. The upstream LinkedIn skills and MCP server are reference-only and not installed.
+
 - [Obscura](OBSCURA.md): import a bounded, explicitly authorized HTML/text snapshot for offline structural review. An [experimental Linux static renderer](OBSCURA-LINUX.md) runs a separately installed and pinned non-stealth Obscura binary without network access. Live website navigation remains disabled; a failed or blocked capture stays unknown.
 - [Future AGI](FUTURE-AGI-INTEGRATION.md) ([العربية](FUTURE-AGI-INTEGRATION.ar.md)): export aggregate-only evaluation metrics in JSONL for optional human-reviewed manual import. No telemetry, external API calls, traces or case-level customer data.
 
-Both helpers run with the Python standard library; the upstream projects are neither vendored nor required. See [third-party notices](THIRD-PARTY-NOTICES.md).
+- [Crawl4AI](CRAWL4AI-OFFLINE.md): optional, **disabled** local HTML review candidate. It has mock tests and a static wheel audit only; actual Crawl4AI import, dependency lock, Linux sandbox and Windows support remain unverified. No live crawl, social automation, or package is bundled.
+
+The core and offline interoperability previews run with the Python standard library; optional upstream projects are neither vendored nor required. See [third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Design
 
